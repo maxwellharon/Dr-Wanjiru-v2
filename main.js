@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   // Set these when known. Leave empty to keep the contact form in demo mode.
-  var CLINIC = { whatsapp: '', email: '' }; // e.g. whatsapp: '2547XXXXXXXX'
+  var CLINIC = { whatsapp: '254701434030', email: '' };
 
   var doc = document.documentElement;
   doc.classList.remove('no-js');
@@ -94,7 +94,7 @@
   }
 
   // ----- table of contents highlighting -----
-  var toc = $$('.toc a');
+  var toc = $$('.toc a, .jump a');
   if (toc.length && 'IntersectionObserver' in window) {
     var map = {}; toc.forEach(function (a) { map[a.getAttribute('href').slice(1)] = a; });
     var tio = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { toc.forEach(function (a) { a.classList.remove('on'); }); var a = map[e.target.id]; if (a) a.classList.add('on'); } }); }, { rootMargin: '-20% 0px -70% 0px' });
@@ -110,13 +110,31 @@
     chips.forEach(function (c) { c.addEventListener('click', function () { cat = c.dataset.cat; chips.forEach(function (x) { x.setAttribute('aria-pressed', x === c); }); filter(); }); });
   }
 
+  // ----- sliding carousel (most requested treatments) -----
+  var track = $('#car');
+  if (track) {
+    var slides = $$('.slide', track), dotsEl = $('#car-dots'), idx = 0, timer = null;
+    var step = function () { return slides.length > 1 ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth; };
+    slides.forEach(function (s, i) { var b = document.createElement('button'); b.setAttribute('aria-label', 'Go to slide ' + (i + 1)); b.onclick = function () { go(i); }; dotsEl.appendChild(b); });
+    var dots = $$('button', dotsEl);
+    function mark() { idx = Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / step()))); dots.forEach(function (d, i) { d.setAttribute('aria-current', i === idx); }); }
+    function go(i) { idx = (i + slides.length) % slides.length; track.scrollTo({ left: idx * step(), behavior: reduce ? 'auto' : 'smooth' }); }
+    track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
+    $$('.car-btn').forEach(function (b) { b.addEventListener('click', function () { go(idx + parseInt(b.dataset.dir, 10)); }); });
+    function play() { if (reduce) return; stop(); timer = setInterval(function () { go(idx + 1); }, 4800); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    ['mouseenter', 'focusin', 'touchstart', 'pointerdown'].forEach(function (e) { track.addEventListener(e, stop, { passive: true }); });
+    ['mouseleave', 'focusout'].forEach(function (e) { track.addEventListener(e, play); });
+    mark(); play();
+  }
+
   // ----- contact form -----
   var form = $('form.contact');
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = new FormData(form), note = $('.form-note', form);
-      var msg = 'Hello Dr. Wanjiru, I am ' + f.get('name') + '. Interested in: ' + f.get('topic') + '. ' + (f.get('msg') || '') + ' (Phone: ' + f.get('phone') + ')';
+      var msg = 'Hello Dr. Wanjiru, I am ' + f.get('name') + '. I would like a ' + String(f.get('mode')).toLowerCase() + ' consultation about: ' + f.get('topic') + '. ' + (f.get('msg') || '') + ' (Phone: ' + f.get('phone') + ')';
       if (CLINIC.whatsapp) { window.open('https://wa.me/' + CLINIC.whatsapp + '?text=' + encodeURIComponent(msg), '_blank', 'noopener'); note.textContent = 'Opening WhatsApp…'; }
       else if (CLINIC.email) { location.href = 'mailto:' + CLINIC.email + '?subject=Consultation%20request&body=' + encodeURIComponent(msg); }
       else { note.textContent = 'Thank you. This is a demo form: add the clinic WhatsApp number or email at the top of main.js to go live.'; }

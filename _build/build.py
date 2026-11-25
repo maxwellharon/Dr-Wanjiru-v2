@@ -4,19 +4,52 @@ import os, sys, json, glob
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import art, logos, lib
-import content_main as cm, content_more as co, content_misc as cx
-
+import site2, site3, content_misc as cx
+from data import ARTICLES
+LOGOS = '--logos' in sys.argv
 os.chdir(ROOT)
-art.build(); logos.build()
+art.build()
+if LOGOS: logos.build()
 
-pages = {'index.html': cm.home(), 'services.html': cm.services(), 'burns.html': cm.burns(), 'scars.html': cm.scars(),
-         'hair.html': co.hair(), 'hair-restoration.html': co.restoration(), 'skin.html': co.skin(), 'aesthetics.html': co.aesthetics(), 'weight-loss.html': co.weight(),
-         'about.html': cx.about(), 'journal.html': cx.journal(), 'faq.html': cx.faq_page(), 'contact.html': cx.contact(), '404.html': cx.not_found()}
+pages = {'index.html': site3.home(), 'services.html': site2.services(), 'about.html': site3.about(), 'journal.html': site3.journal(),
+         'faq.html': site3.faq_page(), 'contact.html': site3.contact(), '404.html': site3.not_found()}
+for k in site2.HUBS: pages[site2.GMAP[k][2]] = site2.hub_page(k)
+for d in site2.PROCS: pages[d['slug'] + '.html'] = site2.proc_page(d)
+LINKMAP = {'burns.html': 'scars-burns.html', 'scars.html': 'scars-burns.html', 'skin.html': 'face-skin.html', 'aesthetics.html': 'face-skin.html',
+           'hair-restoration.html': 'hair-transplant.html', 'keloids-explained.html': 'keloids.html'}
 arts = cx.articles()
-for (slug, *_), html in zip(__import__('data').ARTICLES, arts):
-    pages[slug + '.html'] = html
+live = {a[0] for a in site2.LIVE_ARTICLES}
+for (slug, *_), html in zip(ARTICLES, arts):
+    if slug in live:
+        for o, n in LINKMAP.items(): html = html.replace(f'href="{o}"', f'href="{n}"')
+        pages[slug + '.html'] = html
+# remove pages that no longer exist
+for f in glob.glob('*.html'):
+    if f not in pages: os.remove(f); print('removed', f)
 for name, html in pages.items():
     open(name, 'w').write(html)
+
+# placeholder art for photos still to be supplied
+for slot, page_, note, pend in lib.MANIFEST:
+    if pend:
+        lab = (slot.replace('-', ' ')).upper()
+        open(f'images/art/ph-{slot}.svg', 'w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F8E6DD"/><stop offset="1" stop-color="#E3B3A6"/></linearGradient></defs><rect width="800" height="800" fill="url(#g)"/><circle cx="400" cy="340" r="90" fill="none" stroke="#9F5C53" stroke-width="3"/><path d="M360 350l30-36 24 28 16-18 30 36z" fill="#9F5C53" opacity=".7"/><text x="400" y="520" text-anchor="middle" font-family="Georgia,serif" font-size="30" fill="#7E4540" letter-spacing="4">PHOTO TO COME</text><text x="400" y="565" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" fill="#7E4540" letter-spacing="3">{lab}</text></svg>')
+# photo list + review notes
+seen = {}
+for slot, page_, note, pend in lib.MANIFEST:
+    seen.setdefault((slot, page_), (note, pend))
+with open('PHOTO-LIST.md', 'w') as f:
+    f.write('# Photo list, page by page\n\nPhotos marked **SUPPLY** are placeholders on the site. Everything else uses the illustrative pictures already shared and can be swapped by dropping a same-named file into `images/ph/`.\n\n')
+    bypage = {}
+    for (slot, page_), (note, pend) in seen.items(): bypage.setdefault(page_, []).append((slot, note, pend))
+    for p_, items in sorted(bypage.items()):
+        f.write(f'## {p_}\n')
+        for slot, note, pend in items: f.write(f'- `images/ph/{slot}.jpg`' + (' **SUPPLY**' if pend else '') + f': {note}\n')
+        f.write('\n')
+with open('REVIEW-NOTES-FOR-DR-WANJIRU.md', 'w') as f:
+    f.write('# Things Dr. Wanjiru must confirm before launch\n\nThese are points where the draft text assumes something about the clinic or her practice.\n\n')
+    for d in site2.PROCS:
+        f.write(f'## {d["name"]} ({d["slug"]}.html)\n' + ''.join(f'- [ ] {c}\n' for c in d['confirm']) + '\n')
 
 # SEO files
 U = lib.SITE_URL
@@ -34,6 +67,8 @@ fav = open('logos/favicon.svg').read()
 open('favicon.svg', 'w').write(fav)
 
 # PNG renders (favicon, share image, logo PNGs, presentation board)
+if not LOGOS:
+    print('built', len(pages), 'pages'); sys.exit(0)
 from playwright.sync_api import sync_playwright
 os.makedirs('logos/png', exist_ok=True)
 with sync_playwright() as p:

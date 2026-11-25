@@ -5,7 +5,7 @@ import logos
 
 SITE_URL = 'https://www.drwanjirumd.com'   # PLACEHOLDER: replace with the real domain before launch
 SITE_NAME = 'Dr. Wanjiru MD'
-TODAY = datetime.date(2026, 11, 6).isoformat()
+TODAY = datetime.date(2026, 11, 25).isoformat()
 MARK = logos.inline_mark()
 FAQ = []          # collected per page
 PAGES = []        # (path, priority, changefreq) for sitemap
@@ -130,51 +130,98 @@ def scalp_diagram():
 </svg></div>'''
 
 # ------------------------------------------------------------------ chrome
-SERVICES = [
-    ('burns.html', 'Burn care &amp; recovery', 'Signature'), ('scars.html', 'Scars &amp; keloids', ''),
-    ('hair.html', 'Hair loss clinic', ''), ('hair-restoration.html', 'Hair restoration', ''),
-    ('skin.html', 'Skin of colour', ''), ('aesthetics.html', 'Non-surgical aesthetics', ''), ('weight-loss.html', 'Weight loss &amp; GLP-1', '')]
+WA_NUMBER = '254701434030'
+WA_DISPLAY = '+254 701 434030'
+CALENDLY_URL = ''   # TODO: paste Dr. Wanjiru's Calendly link for virtual consultations (falls back to WhatsApp until set)
+SOCIAL = [  # TODO: replace with the clinic's real profile URLs
+    ('Facebook', 'https://www.facebook.com/'), ('YouTube', 'https://www.youtube.com/'), ('Instagram', 'https://www.instagram.com/'),
+    ('TikTok', 'https://www.tiktok.com/'), ('WhatsApp', f'https://wa.me/{WA_NUMBER}')]
+AFFIL = [('KSPRAS', 'Kenya Society of Plastic, Reconstructive &amp; Aesthetic Surgeons'), ('The Burns Society', 'Burn care and research')]
+ILLUSTRATIVE = True      # shows an "Illustrative image" tag on stock/AI photographs. Turn off once real, consented photos are in.
+MANIFEST = []            # (slot, page, caption) collected for the photo list
+
+def wa(msg='Hello Dr. Wanjiru, I would like to ask about a consultation.'):
+    from urllib.parse import quote
+    return f'https://wa.me/{WA_NUMBER}?text={quote(msg)}'
+
+def virtual_href():
+    return CALENDLY_URL or wa('Hello Dr. Wanjiru, I would like to book a virtual consultation.')
+
+IC = {
+ 'Facebook': '<path d="M14 8h3V4h-3a4 4 0 0 0-4 4v2H7v4h3v8h4v-8h3l1-4h-4V8z"/>',
+ 'YouTube': '<path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/>',
+ 'Instagram': '<path d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4h-9zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>',
+ 'TikTok': '<path d="M16 3c.3 2.2 1.7 3.7 4 4v3.2c-1.5 0-2.8-.4-4-1.2V15a6 6 0 1 1-6-6c.3 0 .7 0 1 .1v3.3a2.8 2.8 0 1 0 1.8 2.6V3H16z"/>',
+ 'WhatsApp': '<path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.2 14.8l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 0 1 12 4zm-3 3.5c-.3 0-.6.1-.8.4-.4.5-1 1.2-.7 2.4.4 1.8 1.9 3.7 3.7 4.9 1.4.9 2.5 1.1 3.5.9.8-.2 1.5-1 1.6-1.7l-.1-.4-2-1-.5.1-.7.8c-1-.4-2.2-1.5-2.7-2.6l.7-.8.1-.4-.9-2c-.1-.3-.3-.4-.5-.4H9z"/>'}
+
+def socials(cls=''):
+    return f'<div class="socials {cls}">' + ''.join(
+        f'<a href="{u}" target="_blank" rel="noopener" aria-label="{n}" title="{n}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{IC[n]}</svg></a>' for n, u in SOCIAL) + '</div>'
+
+GROUPS = [
+ ('weight-loss', 'Weight loss', 'weight-loss.html', [('glp1-mounjaro-ozempic', 'GLP-1 pens: Mounjaro &amp; Ozempic'), ('medical-weight-loss', 'Medical weight-loss programme'), ('surgical-weight-loss', 'Weight-loss surgery'), ('after-weight-loss', 'After weight loss'), ('post-surgery-aftercare', 'Post-surgery aftercare')]),
+ ('breast-body', 'Breast &amp; body', 'breast-body.html', [('breast-augmentation', 'Breast augmentation'), ('breast-reduction', 'Breast reduction'), ('breast-lift', 'Breast lift'), ('gynaecomastia', 'Gynaecomastia (men)'), ('tummy-tuck', 'Tummy tuck'), ('liposuction', 'Liposuction'), ('mommy-makeover', 'Mommy makeover'), ('arm-lift', 'Arm lift')]),
+ ('face-skin', 'Face &amp; skin', 'face-skin.html', [('botox', 'Botox'), ('dermal-fillers', 'Dermal fillers'), ('chemical-peels', 'Chemical peels'), ('microneedling', 'Microneedling'), ('prp', 'PRP (platelet-rich plasma)'), ('hyperpigmentation', 'Dark marks &amp; melasma')]),
+ ('hair', 'Hair', 'hair.html', [('hair-loss-women', 'Hair loss in women'), ('hair-loss-men', 'Hair loss in men'), ('traction-alopecia', 'Traction alopecia'), ('male-pattern-baldness', 'Male pattern baldness'), ('hair-transplant', 'Hair transplant')]),
+ ('scars-burns', 'Scars &amp; burns', 'scars-burns.html', [('keloids', 'Keloids'), ('scar-revision', 'Scar revision'), ('burn-scar-revision', 'Burn scar revision'), ('burn-first-aid', 'Burn first aid')]),
+ ('wellness', 'Wellness', 'wellness.html', [('womens-wellness', 'Women’s wellness'), ('ageing-well', 'Ageing well'), ('holistic-care', 'Holistic care &amp; keeping results')]),
+]
 
 def header(cur):
-    mk = MARK
-    sv = ''.join(f'<a href="{u}"{" aria-current=page" if u==cur else ""}>{n}<small>{t}</small></a>' for u, n, t in SERVICES)
+    cols = ''.join(f'<div class="mcol"><a class="mh" href="{hu}">{gn}</a>' + ''.join(f'<a href="{s}.html"{" aria-current=page" if s+".html"==cur else ""}>{n}</a>' for s, n in items) + '</div>' for _, gn, hu, items in GROUPS)
     cp = lambda u: ' aria-current="page"' if u == cur else ''
     return (f'<header class="site-header" id="site-header"><div class="container nav">'
-            f'<a class="brand" href="index.html" aria-label="{SITE_NAME} home"><span class="brand-mark">{mk}</span><span><span class="brand-name">Dr. Wanjiru MD</span><span class="brand-sub">Plastic, reconstructive &amp; aesthetic surgeon</span></span></a>'
+            f'<a class="brand" href="index.html" aria-label="{SITE_NAME} home"><span class="brand-mark">{MARK}</span><span><span class="brand-name">Dr. Wanjiru MD</span><span class="brand-sub">Plastic, reconstructive &amp; aesthetic surgeon</span></span></a>'
             f'<nav aria-label="Main"><ul class="nav-list" id="nav-list">'
-            f'<li class="has-menu"><a class="nl" href="services.html"{cp("services.html")}>Services</a><div class="menu">{sv}</div></li>'
-            f'<li><a class="nl" href="journal.html"{cp("journal.html")}>Journal</a></li><li><a class="nl" href="faq.html"{cp("faq.html")}>FAQ</a></li>'
+            f'<li><a class="nl nl-strong" href="weight-loss.html"{cp("weight-loss.html")}>Weight loss</a></li>'
+            f'<li class="has-menu"><a class="nl" href="services.html"{cp("services.html")}>All treatments</a><div class="mega"><div class="mega-in">{cols}</div></div></li>'
+            f'<li><a class="nl" href="wellness.html"{cp("wellness.html")}>Wellness</a></li>'
             f'<li><a class="nl" href="about.html"{cp("about.html")}>About</a></li>'
-            f'<li><a class="btn btn--sm btn--solid" href="contact.html">Book</a></li></ul></nav>'
+            f'<li><a class="nl" href="journal.html"{cp("journal.html")}>Journal</a></li>'
+            f'<li><a class="btn btn--sm btn--solid" href="contact.html">Book a consultation</a></li></ul></nav>'
             f'<button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div></header>')
 
-def footer():
-    mk = MARK
-    sv = ''.join(f'<li><a href="{u}">{n}</a></li>' for u, n, _ in SERVICES)
-    return (f'<footer class="site-footer"><div class="container"><div class="footer-grid"><div>'
-            f'<div class="footer-brand"><span class="brand-mark">{mk}</span><span><span class="brand-name">Dr. Wanjiru MD</span><span class="brand-sub">Plastic, reconstructive &amp; aesthetic surgeon</span></span></div>'
-            f'<p style="max-width:36ch">Burn recovery, scar care, hair restoration, skin and medical weight loss, designed around Black and melanin-rich skin. Upper Hill, Nairobi.</p></div>'
-            f'<div><h4>Services</h4><ul>{sv}</ul></div>'
-            f'<div><h4>Learn</h4><ul><li><a href="journal.html">Journal</a></li><li><a href="burn-first-aid.html">Burn first aid</a></li><li><a href="traction-alopecia.html">Traction alopecia</a></li>'
-            f'<li><a href="sunscreen-black-skin.html">Sunscreen for Black skin</a></li><li><a href="faq.html">FAQ</a></li><li><a href="about.html">About Dr. Wanjiru</a></li></ul></div>'
-            f'<div><h4>Clinic</h4><ul><li>Upper Hill, Nairobi, Kenya</li><li>[Building · Floor · Suite]</li><li>[Mon–Sat · opening hours]</li><li>[+254 phone / WhatsApp]</li><li><a href="contact.html">Book a consultation →</a></li></ul></div></div>'
-            f'<div class="legal"><span>© 2026 Dr. Wanjiru MD. Plastic &amp; reconstructive surgery, Upper Hill, Nairobi.</span>'
-            f'<span>Educational content only, not a substitute for medical advice. Individual results vary. Concept preview: details to be confirmed by Dr. Wanjiru.</span></div></div></footer>'
-            f'<div class="sticky-cta"><a href="contact.html" class="p">Book</a><a href="tel:+254000000000">Call</a><a href="contact.html">WhatsApp</a></div>')
+def consult_cards(h='Choose how you would like to see me.'):
+    return (f'<section class="section section--alt" id="consult"><div class="container"><div class="center reveal"><span class="eyebrow">Consultations</span><h2>{h}</h2>'
+            f'<p class="lead">Both start the same way: you tell me what is bothering you, I listen first, and you leave with a clear plan in writing.</p></div>'
+            f'<div class="grid g2 mt2"><div class="card reveal"><span class="num">In person</span><h3>At my Upper Hill clinic</h3><p>Best for surgery, injectables and anything I need to examine, measure or photograph. Allow about an hour. Bring your medicines and any previous reports.</p><div class="btn-row"><a class="btn btn--solid" href="contact.html#in-person">Book in person</a></div></div>'
+            f'<div class="card reveal d1"><span class="num">Virtual</span><h3>From wherever you are</h3><p>Good for a first conversation, GLP-1 questions, follow-up, and patients outside Nairobi. We use video, you send clear photos beforehand, and I tell you honestly if you need to come in.</p><div class="btn-row"><a class="btn btn--solid" href="{virtual_href()}" target="_blank" rel="noopener">Book a virtual consult</a></div></div></div></div></section>')
 
+def footer():
+    cols = ''.join(f'<div><h4><a href="{hu}">{gn}</a></h4><ul>' + ''.join(f'<li><a href="{s}.html">{n}</a></li>' for s, n in items[:6]) + '</ul></div>' for _, gn, hu, items in GROUPS[:4])
+    aff = ''.join(f'<span class="aff"><b>{a}</b><small>{d}</small></span>' for a, d in AFFIL)
+    return (f'<footer class="site-footer"><div class="container"><div class="footer-top"><div><div class="footer-brand"><span class="brand-mark">{MARK}</span><span><span class="brand-name">Dr. Wanjiru MD</span><span class="brand-sub">Plastic, reconstructive &amp; aesthetic surgeon</span></span></div>'
+            f'<p style="max-width:42ch">Weight-loss care, body and breast surgery, skin, hair and scar treatment for Black and melanin-rich skin. Upper Hill, Nairobi.</p>{socials()}</div>'
+            f'<div class="footer-aff"><h4>Member of</h4>{aff}</div></div>'
+            f'<div class="footer-grid">{cols}<div><h4>Visit &amp; book</h4><ul><li>Upper Hill, Nairobi, Kenya</li><li>[Building · Floor · Suite]</li><li>[Mon to Sat · opening hours]</li>'
+            f'<li><a href="tel:+{WA_NUMBER}">{WA_DISPLAY}</a></li><li><a href="{wa()}" target="_blank" rel="noopener">Chat on WhatsApp</a></li><li><a href="contact.html#in-person">Book in person</a></li><li><a href="{virtual_href()}" target="_blank" rel="noopener">Book a virtual consult</a></li></ul></div></div>'
+            f'<div class="legal"><span>© 2026 Dr. Wanjiru MD. Plastic &amp; reconstructive surgery, Upper Hill, Nairobi. <a href="wellness.html">Wellness</a> · <a href="faq.html">FAQ</a> · <a href="journal.html">Journal</a></span>'
+            f'<span>Educational content only, not a substitute for medical advice. Individual results vary. Images are illustrative unless stated.</span></div></div></footer>'
+            f'<a class="wa-float" href="{wa()}" target="_blank" rel="noopener" aria-label="Chat with Dr. Wanjiru on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{IC["WhatsApp"]}</svg><span>Chat on WhatsApp</span></a>'
+            f'<div class="sticky-cta"><a href="contact.html" class="p">Book</a><a href="tel:+{WA_NUMBER}">Call</a><a href="{wa()}" target="_blank" rel="noopener">WhatsApp</a></div>')
+
+def ph(name, alt, ratio='r45', cls='', eager=False, cap='', page='', note=''):
+    """Photograph from images/ph/<name>.jpg. A leading '+' marks a photo still to be supplied (shows a labelled placeholder)."""
+    w, h = RATIOS[ratio]
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    pend = name.startswith('+'); slot = name.lstrip('+')
+    MANIFEST.append((slot, page, note or cap or alt, pend))
+    fb = f' onerror="this.onerror=null;this.src=\'images/art/ph-{slot}.svg\'"' if pend else ''
+    tag = '<span class="ill">Illustrative image</span>' if ILLUSTRATIVE and not pend else ''
+    c = f'<figcaption>{cap}</figcaption>' if cap else ''
+    return f'<figure class="img {ratio} {cls}"><img src="images/ph/{slot}.jpg" alt="{esc(alt)}" width="{w}" height="{h}" {load} decoding="async"{fb}>{tag}{c}</figure>'
 
 # ------------------------------------------------------------------ page wrapper
 def schema_graph(path, title, desc, kind, crumbs, article=None):
     url = f'{SITE_URL}/{path}'
     g = [{
         '@type': 'Physician', '@id': f'{SITE_URL}/#clinic', 'name': SITE_NAME, 'url': SITE_URL + '/',
-        'description': 'Plastic and reconstructive surgeon in Upper Hill, Nairobi, focused on burn recovery, scar revision, hair restoration, skin of colour and medical weight loss.',
+        'description': 'Plastic, reconstructive and aesthetic surgeon in Upper Hill, Nairobi: weight-loss care including GLP-1 therapy, breast and body surgery, skin, hair and scar treatment.', 'telephone': '+254701434030',
         'medicalSpecialty': 'PlasticSurgery', 'image': f'{SITE_URL}/images/og-default.png',
         'address': {'@type': 'PostalAddress', 'addressLocality': 'Nairobi', 'addressRegion': 'Upper Hill', 'addressCountry': 'KE'},
         'areaServed': [{'@type': 'City', 'name': 'Nairobi'}, {'@type': 'Country', 'name': 'Kenya'}],
         'availableService': [{'@type': 'MedicalProcedure', 'name': n} for n in
-                             ['Burn scar revision', 'Keloid and scar management', 'Hair transplantation and hair loss treatment', 'Skin of colour treatments for hyperpigmentation and acne scarring',
-                              'Non-surgical aesthetic treatments', 'Medical weight loss with GLP-1 therapy']]},
+                             ['Medical weight loss with GLP-1 therapy', 'Breast augmentation', 'Breast reduction', 'Tummy tuck', 'Liposuction', 'Botox', 'Chemical peels', 'Hair loss treatment and hair transplantation', 'Keloid and scar management', 'Burn scar revision']]},
         {'@type': 'WebSite', '@id': f'{SITE_URL}/#website', 'url': SITE_URL + '/', 'name': SITE_NAME, 'inLanguage': 'en-KE', 'publisher': {'@id': f'{SITE_URL}/#clinic'}}]
     if article:
         g.append({'@type': 'Article', 'headline': title, 'description': desc, 'url': url, 'datePublished': TODAY, 'dateModified': TODAY,
