@@ -7,8 +7,8 @@ Photos marked **SUPPLY** are placeholders on the site. Everything else uses the 
 
 ## after-weight-loss
 - `images/ph/abdomen-robe.jpg`: A woman in a robe with loose skin and a scar on the lower abdomen
-- `images/ph/stretch-marks.jpg`: Stretch marks on a thigh and hip. These appear when the skin stretches quickly, and they fade in time but do not vanish. Microneedling and similar treatments can soften their texture.
-- `images/ph/mirror-hand.jpg`: A woman looking at herself in a round mirror. After weight loss many people see their body with fresh eyes. We start by looking at what bothers you, not what I think should change.
+- `images/ph/stretch-marks.jpg`: Stretch marks on a thigh and hip. They appear when skin stretches quickly. They fade with time but do not vanish, and microneedling can soften their texture.
+- `images/ph/mirror-hand.jpg`: A woman looking at herself in a round mirror. After weight loss many people see their body with fresh eyes. We start with what bothers you, not with what I think should change.
 
 ## ageing-well
 - `images/ph/face-glow.jpg`: A woman’s face with healthy skin
@@ -85,8 +85,8 @@ Photos marked **SUPPLY** are placeholders on the site. Everything else uses the 
 
 ## glp1-mounjaro-ozempic
 - `images/ph/glp1-pen-notebook.jpg`: A GLP-1 injection pen lying beside a notebook and a tape measure on a table
-- `images/ph/glp1-pen-water.jpg`: A pen next to a glass of water. This stands for the habit that matters most in the first weeks: sipping fluids through the day, because nausea and a smaller appetite make dehydration easy to miss.
-- `images/ph/glp1-pen-measure.jpg`: A pen resting on linen beside a tape measure. Measuring waist and hips monthly tells us more than the scale alone, because muscle and fat move differently and the scale cannot tell them apart.
+- `images/ph/glp1-pen-water.jpg`: A pen beside a glass of water. Keep the glass close in the first weeks. A smaller appetite makes it easy to forget to drink, and nausea makes dehydration worse.
+- `images/ph/glp1-pen-measure.jpg`: A pen on linen with a tape measure. Measure your waist and hips once a month. The scale cannot tell muscle from fat, and the tape tells us more.
 
 ## gynaecomastia
 - `images/ph/face-close.jpg`: Close-up of a man’s face, calm and direct
@@ -150,7 +150,7 @@ Photos marked **SUPPLY** are placeholders on the site. Everything else uses the 
 - `images/ph/skincare-touch.jpg`: I want better skin
 - `images/ph/braids-profile.jpg`: My hair is thinning
 - `images/ph/scar-exam.jpg`: I have a scar, keloid or burn
-- `images/ph/journal-tracking.jpg`: Holistic care
+- `images/ph/journal-tracking.jpg`: Care after treatment
 
 ## keloids
 - `images/ph/ear-keloid.jpg`: A keloid on the ear lobe
@@ -172,9 +172,9 @@ Photos marked **SUPPLY** are placeholders on the site. Everything else uses the 
 
 ## medical-weight-loss
 - `images/ph/meal-plate.jpg`: A plate of grilled fish, beans, greens and ugali on a table
-- `images/ph/strength-weights.jpg`: A woman lifting a dumbbell at home. This shows that strength training does not need a gym. Controlled lifts at home, done twice or three times a week, are enough to start.
-- `images/ph/journal-tracking.jpg`: A hand writing in a notebook beside a phone. Writing down meals, sleep and weight each day makes patterns visible, such as late-night snacking, and gives us something concrete to discuss at review.
-- `images/ph/market-produce.jpg`: A basket of fresh produce at a market. Seasonal vegetables and fruit are affordable and filling, and most people already know where to buy them.
+- `images/ph/strength-weights.jpg`: A woman lifting a dumbbell at home, no gym in sight. Slow, controlled lifts two or three times a week are enough to start.
+- `images/ph/journal-tracking.jpg`: A hand writing in a notebook beside a phone. Jot down meals, sleep and weight each day and the patterns show up, like the late-night snacking. Then we have something real to talk about at review.
+- `images/ph/market-produce.jpg`: A basket of fresh produce at a market. Vegetables and fruit in season are cheap and filling, and most people already know which stall to go to.
 
 ## microneedling
 - `images/ph/microneedling.jpg`: A microneedling pen being used on the face
@@ -189,9 +189,9 @@ Photos marked **SUPPLY** are placeholders on the site. Everything else uses the 
 
 ## post-surgery-aftercare
 - `images/ph/recovery-bed.jpg`: A bed made up and ready for recovery at home
-- `images/ph/surgical-bra.jpg`: A post-surgery compression bra laid on a bed. This is the kind of garment worn after breast surgery. It supports the new shape and is worn as I advise, usually day and night for some weeks.
-- `images/ph/walk-outdoors.jpg`: A person walking on a forest path. Gentle walking is the movement you build up to as you heal, starting with short laps indoors and later outdoors.
-- `images/ph/journal-tracking.jpg`: A hand writing in a notebook beside a phone. Recording drain output, temperature, pain and medicines helps us make good decisions at follow-up.
+- `images/ph/surgical-bra.jpg`: A post-surgery compression bra laid out on a bed. This is the kind of garment worn after breast surgery. It supports the new shape, and you wear it as I advise, usually day and night for some weeks.
+- `images/ph/walk-outdoors.jpg`: A person walking on a forest path. Walking is what you build up to as you heal, starting with short laps of the house and moving outdoors later.
+- `images/ph/journal-tracking.jpg`: A hand writing in a notebook beside a phone. Write down drain output, temperature, pain and medicines, and we can make better decisions at your follow-up.
 
 ## prp
 - `images/ph/trichoscopy.jpg`: A dermoscope examining the scalp
@@ -215,8 +215,8 @@ Photos marked **SUPPLY** are placeholders on the site. Everything else uses the 
 
 ## surgical-weight-loss
 - `images/ph/consult-room.jpg`: A warm consultation room with a desk and two chairs
-- `images/ph/abdomen-robe.jpg`: A woman in a robe with a scar on her abdomen and loose skin on the lower tummy. This shows what many people are left with after major weight loss, and why body contouring is often a later conversation.
-- `images/ph/breakfast-plate.jpg`: A Kenyan breakfast plate with tea. In the first weeks after surgery your portions will be tiny, but this reminds us that normal food returns in stages and we build around familiar tastes.
+- `images/ph/abdomen-robe.jpg`: A woman in a robe with a scar on her abdomen and loose skin on the lower tummy. Many people are left like this after major weight loss, which is why body contouring often comes up later.
+- `images/ph/breakfast-plate.jpg`: A Kenyan breakfast plate with tea. In the first weeks after surgery your portions will be tiny. Normal food does come back in stages, and we build it around tastes you already know.
 
 ## traction-alopecia
 - `images/ph/braids-profile.jpg`: Profile view of a woman with cornrows and a hairline at the edges

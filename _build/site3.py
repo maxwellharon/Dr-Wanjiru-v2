@@ -1,4 +1,6 @@
 from site2 import *
+import voice as _voice
+_voice.apply(PM, HUBS)
 import html as _h
 
 FLAME = MARK.replace('var(--accent)', '#F1DDD4').replace('var(--bg)', '#3A2420')
@@ -20,9 +22,9 @@ def home():
              '<text font-size="10.5" letter-spacing="3.4" fill="currentColor" style="font-family:var(--sans);text-transform:uppercase"><textPath href="#bp">Weight · Body · Skin · Hair · Scars ·</textPath></text></svg>'
              f'<span class="core">{FLAME}</span></div>')
     hero = f'''<section class="hero"><div class="container hero-grid"><div>
-<span class="eyebrow reveal">Plastic, reconstructive &amp; aesthetic surgeon · Upper Hill, Nairobi</span>
-<h1 class="reveal d1">Your body after weight loss, <em>looked after properly.</em></h1>
-<p class="lead reveal d2">I’m Dr. Wanjiru. I help women and men lose weight safely with pens like Mounjaro and Ozempic or with surgery, and then reshape, restore and maintain what changes: skin, breasts, tummy, hair and face. Every treatment has its own page, so you can read exactly what to expect.</p>
+<span class="eyebrow reveal">Plastic surgery, said plainly · Upper Hill, Nairobi</span>
+<h1 class="reveal d1">The weight comes off. <em>Then what?</em></h1>
+<p class="lead reveal d2">I’m Dr. Wanjiru. Pens like Mounjaro and Ozempic can change the number on the scale. Loose skin, thinning hair and a tired face are what they don’t plan for. I look after all of it, from the first injection to the last stitch, and every treatment has its own page so you can read exactly what to expect.</p>
 <div class="reveal d3">{btns()}</div>
 <div class="member reveal d3"><span>Member of</span><b>KSPRAS</b><b>The Burns Society</b></div></div>
 <div class="collage reveal d2">{ph("portrait-woman", "Calm woman at a window", "r34", "c1 float", True, page="index.html")}
@@ -42,11 +44,11 @@ def home():
              ('I want better skin', 'Botox, fillers, peels, microneedling and dark marks.', 'face-skin.html', 'skincare-touch'),
              ('My hair is thinning', 'Women and men. Traction alopecia, pattern baldness, transplant.', 'hair.html', 'braids-profile'),
              ('I have a scar, keloid or burn', 'Flatten, soften and release. Burn first aid too.', 'scars-burns.html', 'scar-exam')]
-    flow = (f'<section class="section"><div class="container">{sec_head("Start here", "Where would you like to begin?", "Choose the sentence that sounds like you. Each one takes you to a short page, and from there to a page for every single treatment.")}'
+    flow = (f'<section class="section"><div class="container">{sec_head("Start here", "Which of these sounds like you?", "Pick the one closest to how you feel. It leads to a short page, and from there to a page for each treatment.")}'
             f'<div class="grid g3 mt2">' + ''.join(ptile(u, f'{i+1:02d}', t, x, p, 'index.html') for i, (t, x, u, p) in enumerate(paths)) + '</div></div></section>')
     wl = (f'<section class="section section--dark"><div class="container split"><div class="reveal">{ph("glp1-pen-notebook", "Weekly injection pen with notebook and tape measure", "r45", "arch", page="index.html")}</div>'
-          f'<div class="reveal d1"><span class="eyebrow">Weight loss, both ways</span><h2>Pens, programmes and surgery. One doctor who sees the whole picture.</h2>'
-          f'<p class="lead">GLP-1 medicines like <b>Mounjaro</b>, <b>Ozempic</b>, <b>Wegovy</b> and <b>Saxenda</b> can work very well. They also affect muscle, hair, skin and your relationship with food, and surgery has its own demands. I plan all of it with you.</p>'
+          f'<div class="reveal d1"><span class="eyebrow">Weight loss, both ways</span><h2>Pens, programmes or surgery. One doctor, start to finish.</h2>'
+          f'<p class="lead">GLP-1 medicines like <b>Mounjaro</b>, <b>Ozempic</b>, <b>Wegovy</b> and <b>Saxenda</b> can work very well. They can also take muscle, hair and fullness from your face if nobody is watching, and surgery has its own demands. I plan all of it with you.</p>'
           f'<div class="two-col"><div><h4>Non-surgical</h4><ul class="checks"><li>GLP-1 pens, with assessment and review</li><li>Medical weight-loss programme</li><li>Protein, strength and tracking</li></ul></div>'
           f'<div><h4>Surgical</h4><ul class="checks"><li>Weight-loss surgery options</li><li>Aftercare and recovery</li><li>Body contouring afterwards</li></ul></div></div>'
           f'<div class="btn-row"><a class="btn btn--solid" href="glp1-mounjaro-ozempic.html">GLP-1 pens explained</a><a class="btn" href="weight-loss.html">Whole weight-loss path</a></div></div></div></section>')
@@ -58,10 +60,10 @@ def home():
                f'<div class="grid g3 mt2"><div class="card reveal"><span class="num">01</span><h3>Before the procedure</h3><p>Tests, what to stop, what to buy, and who to have at home.</p></div>'
                f'<div class="card reveal d1"><span class="num">02</span><h3>After the procedure</h3><p>What you will feel and see, day by day and week by week.</p></div>'
                f'<div class="card reveal d2"><span class="num">03</span><h3>Aftercare</h3><p>Practical steps, red flags, and how to keep the result for years.</p></div></div></div></section>')
-    well = (f'<section class="section"><div class="container">{sec_head("Beyond the procedure", "Keeping your results, and looking after you.")}<div class="grid g3 mt2">'
+    well = (f'<section class="section"><div class="container">{sec_head("Beyond the procedure", "Results are kept in the years after.")}<div class="grid g3 mt2">'
             + ptile('womens-wellness.html', '01', 'Women’s wellness', PM['womens-wellness']['quick'][0], PM['womens-wellness']['hero'][0], 'index.html')
             + ptile('ageing-well.html', '02', 'Ageing well', PM['ageing-well']['quick'][0], PM['ageing-well']['hero'][0], 'index.html')
-            + ptile('holistic-care.html', '03', 'Holistic care', PM['holistic-care']['quick'][0], PM['holistic-care']['hero'][0], 'index.html') + '</div></div></section>')
+            + ptile('holistic-care.html', '03', 'Care after treatment', PM['holistic-care']['quick'][0], PM['holistic-care']['hero'][0], 'index.html') + '</div></div></section>')
     aff = ''.join(f'<div class="aff-card reveal"><b>{a}</b><span>{d}</span></div>' for a, d in AFFIL)
     affil = f'<section class="section sec-tight section--sand"><div class="container affil"><span class="eyebrow">Professional memberships</span><div class="aff-row">{aff}</div></div></section>'
     journal = (f'<section class="section"><div class="container"><div class="reveal" style="display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap"><div><span class="eyebrow">Journal</span><h2 style="margin:0">Straight talk, in plain language.</h2></div><a class="link-arrow" href="journal.html">All articles</a></div>'
@@ -76,7 +78,7 @@ def home():
 def about():
     aff = ''.join(f'<div class="card reveal"><h3>{a}</h3><p>{d}</p></div>' for a, d in AFFIL)
     body = (f'<section class="page-hero"><div class="container page-hero-grid"><div><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-current="page">About</span></nav><span class="eyebrow reveal">About</span>'
-            f'<h1 class="reveal d1">Meet Dr. <em>Wanjiru.</em></h1><p class="lead reveal d2">Plastic, reconstructive and aesthetic surgeon. I started in burn care, and that is why I look at skin, scars and recovery the way I do.</p></div>{img("about-portrait", "Dr. Wanjiru, plastic and reconstructive surgeon", "r34", "arch reveal d2", True)}</div></section>'
+            f'<h1 class="reveal d1">Meet Dr. <em>Wanjiru.</em></h1><p class="lead reveal d2">Plastic, reconstructive and aesthetic surgeon. I trained in burn care, and it is why I look at skin, scars and recovery the way I do.</p></div>{img("about-portrait", "Dr. Wanjiru, plastic and reconstructive surgeon", "r34", "arch reveal d2", True)}</div></section>'
             f'<section class="section"><div class="container split"><div class="reveal">{ph("consult-room", "A warm consultation room", "r169", page="about.html")}</div><div class="reveal d1"><span class="eyebrow">In my own words</span><h2>How I practise.</h2>'
             f'<p>[Dr. Wanjiru: replace these paragraphs with your own story: why you chose plastic surgery, what burn care taught you, and what you want every patient to feel when they leave.]</p>'
             f'<p>What I can say is how I work. I listen before I examine, I examine before I suggest, and I tell you the downsides in the same breath as the benefits. I plan scars and recovery for Black skin from the first visit.</p>{btns()}</div></div></section>'
